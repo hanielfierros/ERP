@@ -1,0 +1,171 @@
+/* Talento Module — RRHH, Nómina, Capacitación, Reportes */
+.talento-module { animation: fadeIn 0.4s ease; }
+
+.talento-module-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.talento-module-header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+.talento-module-header p { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+.talento-tabs {
+  display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-light); padding-bottom: 8px;
+}
+.talento-tab {
+  padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border);
+  background: var(--bg-primary); font-size: 12px; font-weight: 500; cursor: pointer;
+  transition: var(--transition); text-decoration: none; color: var(--text-primary);
+}
+.talento-tab:hover { border-color: var(--primary); color: var(--primary); }
+.talento-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.talento-kpi-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px; margin-bottom: 16px;
+}
+.talento-kpi-card {
+  background: var(--bg-primary); border: 1px solid var(--border-light);
+  border-radius: var(--radius-md); padding: 12px 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.talento-kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.talento-kpi-card .tk-label {
+  font-size: 10px; color: var(--text-tertiary); text-transform: uppercase;
+  letter-spacing: 0.3px; display: block;
+}
+.talento-kpi-card .tk-value { font-size: 20px; font-weight: 700; line-height: 1.2; margin: 4px 0; }
+.talento-kpi-card .tk-sub { font-size: 10px; color: var(--text-secondary); }
+
+.talento-legend {
+  background: var(--bg-secondary); border: 1px solid var(--border-light);
+  border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 16px;
+}
+.talento-legend-title {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.4px; color: var(--text-tertiary); margin-bottom: 8px;
+}
+.talento-legend-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.talento-legend-label { font-size: 10px; color: var(--text-secondary); margin-right: 4px; }
+
+.talento-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 10px; font-weight: 600; white-space: nowrap;
+}
+.talento-alert { color: #FF3B30; font-size: 11px; font-weight: 600; }
+.talento-ok { color: var(--text-tertiary); font-size: 11px; }
+
+.talento-filters {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: flex-end;
+}
+.talento-filter-group label {
+  display: block; font-size: 10px; font-weight: 600; color: var(--text-tertiary);
+  margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.talento-filter-group select,
+.talento-filter-group input {
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--bg-primary);
+  font-size: 12px; color: var(--text-primary); min-width: 140px;
+}
+.talento-filter-group input[type="search"] { min-width: 200px; }
+
+.talento-subtabs { display: flex; gap: 4px; margin-bottom: 14px; }
+.talento-subtab {
+  padding: 6px 14px; border: none; background: transparent;
+  font-size: 12px; font-weight: 500; cursor: pointer; color: var(--text-secondary);
+  border-bottom: 2px solid transparent; transition: var(--transition);
+}
+.talento-subtab:hover { color: var(--primary); }
+.talento-subtab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.talento-summary-line {
+  font-size: 12px; color: var(--text-secondary); margin-bottom: 14px;
+}
+.talento-summary-line strong { color: var(--text-primary); }
+
+.talento-report-layout {
+  display: grid; grid-template-columns: 1fr 2fr; gap: 16px;
+}
+@media (max-width: 900px) { .talento-report-layout { grid-template-columns: 1fr; } }
+
+.talento-report-list {
+  max-height: 520px; overflow-y: auto; padding-right: 4px;
+}
+.talento-report-card {
+  border: 1px solid var(--border-light); border-radius: var(--radius-md);
+  padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
+  transition: var(--transition); background: var(--bg-primary);
+}
+.talento-report-card:hover { border-color: var(--primary); }
+.talento-report-card.selected {
+  border-color: var(--primary); border-width: 2px;
+  background: rgba(0, 122, 255, 0.04);
+}
+.talento-report-card h4 { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+.talento-report-card p { font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
+.talento-report-cat {
+  display: inline-block; font-size: 10px; padding: 2px 8px;
+  border-radius: 8px; background: var(--bg-secondary); color: var(--text-tertiary);
+}
+
+.talento-report-panel {
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+  padding: 18px; background: var(--bg-primary);
+}
+.talento-report-panel h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.talento-report-panel .tr-desc { font-size: 12px; color: var(--text-secondary); margin-bottom: 16px; }
+.talento-report-filters-title {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.4px; color: var(--text-tertiary); margin-bottom: 10px;
+}
+.talento-report-filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.talento-report-filters .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.talento-report-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.talento-preview-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  z-index: 9000; display: flex; align-items: center; justify-content: center;
+  padding: 24px; animation: fadeIn 0.2s ease;
+}
+.talento-preview-modal {
+  background: var(--bg-primary); border-radius: var(--radius-lg);
+  max-width: 800px; width: 100%; max-height: 85vh; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+}
+.talento-preview-modal-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border-light);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.talento-preview-modal-header h3 { font-size: 15px; font-weight: 600; }
+.talento-preview-modal-body { padding: 0; overflow-y: auto; flex: 1; }
+.talento-preview-modal-footer {
+  padding: 12px 20px; border-top: 1px solid var(--border-light);
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+
+.talento-preview-doc { font-family: inherit; }
+.talento-preview-header {
+  background: #007AFF; color: #fff; padding: 16px; border-radius: 8px 8px 0 0;
+}
+.talento-preview-header .tp-title { font-size: 16px; font-weight: 700; }
+.talento-preview-header .tp-sub { font-size: 11px; opacity: 0.9; }
+.talento-preview-header .tp-tag { font-size: 10px; margin-top: 4px; }
+.talento-preview-body {
+  border: 1px solid #E5E5EA; border-top: none; padding: 20px; border-radius: 0 0 8px 8px;
+}
+.talento-preview-body h2 { margin: 0 0 8px; font-size: 18px; }
+.talento-preview-body .tp-desc { font-size: 12px; color: #6E6E73; margin-bottom: 12px; }
+.talento-preview-body .tp-meta { font-size: 11px; color: #6E6E73; margin: 4px 0; }
+.talento-preview-table {
+  width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 16px;
+}
+.talento-preview-table th,
+.talento-preview-table td { padding: 8px; text-align: left; border-bottom: 1px solid #E5E5EA; }
+.talento-preview-table th { background: #F5F5F7; font-weight: 600; }
+.talento-preview-body .tp-more { font-size: 10px; color: #8E8E93; margin-top: 8px; }
+
+.talento-employee-select {
+  width: 100%; min-height: 80px; padding: 8px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--bg-primary); font-size: 12px;
+}

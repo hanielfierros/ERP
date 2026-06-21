@@ -1,0 +1,646 @@
+{
+  "project_info": {
+    "nombre": "ERP Eben Ezer Aviation",
+    "version": "27.0",
+    "fecha": "2026-06-19",
+    "empresa": "Eben Ezer Aviation (Culiacán, Sinaloa, México)",
+    "enfoque": "Gestión empresarial integral con énfasis en aviación, import/export y cumplimiento mexicano",
+    "objetivo": "Lista completa de módulos, variables, KPIs, metodologías y normas para desarrollo de software ERP"
+  },
+  "modulos_erp_estandar": [
+    {
+      "modulo": "Finanzas y Contabilidad",
+      "submodulos": [
+        "Contabilidad General (Catálogo de cuentas, Pólizas, Balanzas)",
+        "Cuentas por Cobrar",
+        "Cuentas por Pagar",
+        "Tesorería y Flujo de Efectivo",
+        "Activos Fijos",
+        "Contabilidad de Costos",
+        "Presupuestos y Control Presupuestal",
+        "Reportes Financieros (Balance General, Estado de Resultados, Flujo de Efectivo)"
+      ],
+      "variables": [
+        "cuenta_contable",
+        "tipo_cuenta",
+        "saldo_inicial",
+        "movimientos_debe_haber",
+        "cfdi_uuid",
+        "fecha_poliza",
+        "concepto",
+        "centro_costos",
+        "proyecto_asociado",
+        "moneda",
+        "tipo_cambio",
+        "impuestos_retenidos",
+        "forma_pago",
+        "metodo_pago",
+        "banco_cuenta",
+        "conciliacion_bancaria",
+        "periodo_contable",
+        "ejercicio_fiscal",
+        "nivel_cuenta",
+        "cuenta_padre",
+        "naturaleza_cuenta"
+      ],
+      "kpis": [
+        "Ingresos totales",
+        "Gastos totales",
+        "Utilidad bruta",
+        "Utilidad neta",
+        "Margen de utilidad neta",
+        "EBITDA",
+        "Flujo de caja operativo",
+        "Días de cobro (DSO)",
+        "Días de pago (DPO)",
+        "Capital de trabajo",
+        "Ratio de liquidez corriente",
+        "Ratio de endeudamiento",
+        "ROE",
+        "ROI"
+      ],
+      "normas_aplicables": [
+        "CFDI 4.0 (SAT)",
+        "Contabilidad Electrónica (SAT)",
+        "NIF (Normas de Información Financiera)"
+      ]
+    },
+    {
+      "modulo": "Recursos Humanos y Nómina",
+      "submodulos": [
+        "Reclutamiento y Selección",
+        "Expediente del Empleado",
+        "Nómina y Prestaciones",
+        "Asistencia y Control de Tiempo",
+        "Capacitación y Desarrollo",
+        "Evaluación del Desempeño",
+        "Seguridad Social (IMSS, INFONAVIT)",
+        "Relaciones Laborales"
+      ],
+      "variables": [
+        "empleado_id",
+        "rfc_empleado",
+        "curp",
+        "nss",
+        "nombre_completo",
+        "puesto",
+        "departamento",
+        "fecha_ingreso",
+        "salario_base",
+        "prestaciones",
+        "tipo_contrato",
+        "horas_trabajadas",
+        "incidencias",
+        "vacaciones_disponibles",
+        "capacitaciones_recibidas",
+        "evaluacion_desempeno",
+        "beneficiarios",
+        "baja_empleado",
+        "motivo_baja"
+      ],
+      "kpis": [
+        "Rotación de personal",
+        "Tiempo promedio de contratación",
+        "Costo por contratación",
+        "Horas de capacitación por empleado",
+        "Índice de satisfacción laboral",
+        "Ausentismo laboral",
+        "Productividad por empleado",
+        "Cumplimiento de nómina a tiempo"
+      ],
+      "normas_aplicables": [
+        "LFT (Ley Federal del Trabajo)",
+        "NOM-001-STPS-2008 (Seguridad)",
+        "Ley del IMSS",
+        "Ley del INFONAVIT"
+      ]
+    },
+    {
+      "modulo": "Gestión de Inventarios y Almacenes",
+      "submodulos": [
+        "Catálogo de Productos/Servicios (SKU)",
+        "Control de Existencias",
+        "Ubicaciones y Almacenes",
+        "Movimientos de Inventario (Entradas, Salidas, Traspasos)",
+        "Lotes y Series",
+        "Reabastecimiento (Reorder Point, Safety Stock)",
+        "Inventario Físico y Conteos Cíclicos",
+        "Valuación de Inventarios (PEPS, UEPS, Promedio)"
+      ],
+      "variables": [
+        "sku",
+        "descripcion_producto",
+        "unidad_medida",
+        "cantidad_existencia",
+        "ubicacion_almacen",
+        "lote",
+        "numero_serie",
+        "fecha_caducidad",
+        "costo_unitario",
+        "precio_venta",
+        "punto_reorden",
+        "stock_seguridad",
+        "stock_maximo",
+        "proveedor_principal",
+        "lead_time_dias",
+        "clasificacion_abc",
+        "tipo_inventario"
+      ],
+      "kpis": [
+        "Rotación de inventario",
+        "Días de inventario",
+        "Precisión de inventario",
+        "Nivel de servicio (fill rate)",
+        "Costo de inventario obsoleto",
+        "Tasa de rotación por SKU",
+        "Stockout rate",
+        "Carrying cost"
+      ],
+      "normas_aplicables": [
+        "NOM para productos específicos",
+        "Reglas de valuación NIF"
+      ]
+    },
+    {
+      "modulo": "Compras y Gestión de Proveedores",
+      "submodulos": [
+        "Catálogo de Proveedores",
+        "Solicitud de Cotización (RFQ)",
+        "Órdenes de Compra",
+        "Recepción de Mercancía",
+        "Evaluación de Proveedores",
+        "Negociación y Contratos",
+        "Cuentas por Pagar a Proveedores"
+      ],
+      "variables": [
+        "proveedor_id",
+        "rfc_proveedor",
+        "nombre_proveedor",
+        "contacto",
+        "direccion",
+        "condiciones_pago",
+        "plazo_entrega",
+        "precio_unitario_negociado",
+        "orden_compra_numero",
+        "fecha_orden",
+        "articulos_solicitados",
+        "estado_recepcion",
+        "calificacion_proveedor",
+        "incidencias_historicas",
+        "certificaciones_proveedor"
+      ],
+      "kpis": [
+        "Tiempo de ciclo de compra",
+        "Tasa de cumplimiento de proveedores",
+        "Costo total de adquisición",
+        "Ahorro en negociaciones",
+        "Número de proveedores activos",
+        "Tasa de devoluciones a proveedores"
+      ],
+      "normas_aplicables": [
+        "Ley de Adquisiciones (sector público si aplica)",
+        "CFDI recepción"
+      ]
+    },
+    {
+      "modulo": "Ventas, CRM y Pedidos",
+      "submodulos": [
+        "Catálogo de Clientes",
+        "Oportunidades y Cotizaciones",
+        "Pedidos de Venta",
+        "Facturación (CFDI)",
+        "Entregas y Logística",
+        "Servicio al Cliente y Postventa",
+        "Gestión de Devoluciones"
+      ],
+      "variables": [
+        "cliente_id",
+        "rfc_cliente",
+        "nombre_cliente",
+        "contacto",
+        "direccion_envio",
+        "cotizacion_numero",
+        "pedido_numero",
+        "fecha_pedido",
+        "articulos_pedidos",
+        "precio_total",
+        "descuentos",
+        "impuestos",
+        "estado_pedido",
+        "fecha_entrega_prometida",
+        "cfdi_uuid_factura",
+        "metodo_pago_cliente",
+        "historial_compras",
+        "nps_cliente"
+      ],
+      "kpis": [
+        "Ingresos por cliente",
+        "Tasa de conversión de oportunidades",
+        "Tiempo de ciclo de pedido",
+        "On-time delivery rate",
+        "Customer Lifetime Value (CLV)",
+        "Churn rate",
+        "NPS / CSAT",
+        "Average Order Value (AOV)"
+      ],
+      "normas_aplicables": [
+        "CFDI 4.0 emisión",
+        "Protección de datos personales (LFPDPPP)"
+      ]
+    },
+    {
+      "modulo": "Producción / Operaciones y Mantenimiento (Aviación)",
+      "submodulos": [
+        "Planificación de Producción / MRO",
+        "Órdenes de Trabajo",
+        "Bill of Materials (BOM) y Rutas",
+        "Control de Calidad en Producción",
+        "Mantenimiento Preventivo y Correctivo (Aeronaves)",
+        "Gestión de Partes y Componentes Aeronáuticos",
+        "Certificaciones y Cumplimiento AFAC"
+      ],
+      "variables": [
+        "orden_trabajo_id",
+        "tipo_mantenimiento",
+        "aeronave_matricula",
+        "componente",
+        "horas_vuelo_acumuladas",
+        "fecha_ultimo_mantenimiento",
+        "proxima_inspeccion",
+        "piezas_utilizadas",
+        "mano_obra_horas",
+        "costo_mantenimiento",
+        "certificado_aeronavegabilidad",
+        "taller_autorizado",
+        "registro_afac"
+      ],
+      "kpis": [
+        "OEE (Overall Equipment Effectiveness)",
+        "MTBF / MTTR",
+        "Tasa de cumplimiento de mantenimiento programado",
+        "Disponibilidad de flota",
+        "Costo por hora de vuelo",
+        "First Pass Yield en reparaciones"
+      ],
+      "normas_aplicables": [
+        "Reglamentos AFAC",
+        "NOM de seguridad aérea",
+        "Partes de aeronaves"
+      ]
+    },
+    {
+      "modulo": "Gestión de Proyectos y Servicios",
+      "submodulos": [
+        "Planificación de Proyectos",
+        "Asignación de Recursos",
+        "Seguimiento y Control (WBS, Gantt)",
+        "Gestión de Costos de Proyecto",
+        "Facturación por Proyecto / Servicio",
+        "Cierre y Lecciones Aprendidas"
+      ],
+      "variables": [
+        "proyecto_id",
+        "nombre_proyecto",
+        "cliente_asociado",
+        "fecha_inicio",
+        "fecha_fin",
+        "presupuesto_asignado",
+        "costo_real",
+        "horas_hombre_planificadas",
+        "avance_porcentaje",
+        "hitos",
+        "riesgos_identificados",
+        "recursos_asignados"
+      ],
+      "kpis": [
+        "Margen de proyecto",
+        "Variance de costo y tiempo (CPI/SPI)",
+        "Tasa de cumplimiento de hitos",
+        "Utilización de recursos",
+        "ROI por proyecto"
+      ],
+      "normas_aplicables": [
+        "PMBOK si se adopta",
+        "Normas internas de control"
+      ]
+    },
+    {
+      "modulo": "Calidad, Seguridad y Cumplimiento",
+      "submodulos": [
+        "Sistema de Gestión de Calidad",
+        "Auditorías Internas y Externas",
+        "No Conformidades y Acciones Correctivas",
+        "Gestión de Riesgos",
+        "Cumplimiento Regulatorio",
+        "Seguridad de la Información"
+      ],
+      "variables": [
+        "auditoria_id",
+        "tipo_auditoria",
+        "fecha",
+        "hallazgos",
+        "no_conformidad",
+        "accion_correctiva",
+        "responsable",
+        "fecha_cierre",
+        "riesgo_identificado",
+        "probabilidad_impacto",
+        "controles_existentes",
+        "incidente_seguridad"
+      ],
+      "kpis": [
+        "Tasa de cierre de no conformidades",
+        "Número de auditorías realizadas",
+        "Índice de cumplimiento normativo",
+        "Tiempo de respuesta a incidentes",
+        "Nivel de madurez del sistema de gestión"
+      ],
+      "normas_aplicables": [
+        "ISO 9001 (si implementada)",
+        "ISO 27001",
+        "NOM de seguridad"
+      ]
+    }
+  ],
+  "modulo_aduanas_import_export": {
+    "modulo": "Aduanas e Importación/Exportación (México)",
+    "descripcion_corta": "Módulo especializado para operaciones de comercio exterior con SAT y Aduanas",
+    "submodulos": [
+      "Registro de Importadores y Exportadores (Padrones SAT)",
+      "Pedimentos de Importación y Exportación",
+      "Fracciones Arancelarias y NICO",
+      "Cálculo de Impuestos y Contribuciones (Arancel, IVA, IEPS, DTA)",
+      "Documentos de Soporte (Facturas comerciales, Packing List, Certificados de Origen)",
+      "Agentes Aduanales y Apoderados",
+      "Esquema Integral de Certificación (OEA / C-TPAT equivalente)",
+      "Regulaciones y Restricciones No Arancelarias (NOMs, Permisos)",
+      "INCOTERMS y Logística Internacional",
+      "Devoluciones, Rectificaciones y Ajustes",
+      "Reportes a SAT (Declaraciones, Estadísticas)"
+    ],
+    "variables": [
+      "pedimento_numero",
+      "tipo_pedimento",
+      "fecha_pedimento",
+      "aduana_entrada_salida",
+      "fraccion_arancelaria",
+      "nico",
+      "descripcion_mercancia",
+      "cantidad",
+      "unidad_medida",
+      "valor_aduanal",
+      "valor_comercial",
+      "moneda",
+      "tipo_cambio",
+      "arancel_tasa",
+      "iva_tasa",
+      "ieps_tasa",
+      "dta_monto",
+      "impuestos_totales",
+      "incoterm",
+      "pais_origen",
+      "pais_destino",
+      "certificado_origen",
+      "agente_aduanal_rfc",
+      "apoderado_aduanal",
+      "factura_comercial_uuid",
+      "packing_list",
+      "permiso_previo",
+      "nom_cumplimiento",
+      "regimen_aduanero",
+      "peso_bruto",
+      "peso_neto",
+      "bultos",
+      "marca_modelo",
+      "serie_lote",
+      "esquema_certificacion_oea",
+      "garantia_fiscal",
+      "estatus_pedimento"
+    ],
+    "kpis": [
+      "Tiempo promedio de despacho aduanero",
+      "Costo total de importación por unidad",
+      "Tasa de cumplimiento de pedimentos a tiempo",
+      "Ahorro en aranceles (tratados comerciales)",
+      "Número de rectificaciones",
+      "Nivel de cumplimiento OEA",
+      "Días de inventario en tránsito internacional",
+      "Precisión en clasificación arancelaria"
+    ],
+    "normas_aplicables": [
+      "Ley Aduanera",
+      "Reglas Generales de Comercio Exterior (SAT)",
+      "Tarifa de la Ley de los Impuestos Generales de Importación y de Exportación",
+      "Anexo 2.4.1 - NOMs aplicables por fracción arancelaria",
+      "Esquema Integral de Certificación de Empresas (OEA)",
+      "CFDI para comercio exterior (complemento)",
+      "Ley del IVA (importaciones)",
+      "Acuerdos comerciales (USMCA/T-MEC, etc.)"
+    ]
+  },
+  "modulo_kpi_dashboard": {
+    "modulo": "KPIs y Business Intelligence",
+    "submodulos": [
+      "Dashboard Ejecutivo",
+      "Dashboards por Módulo/Área",
+      "Reportes Programados y Alertas",
+      "Análisis de Tendencias y Forecasting",
+      "Integración con Metodologías de Mejora (McKinsey, Lean, etc.)",
+      "Scorecards Balanceados (BSC)"
+    ],
+    "variables": [
+      "kpi_id",
+      "nombre_kpi",
+      "formula_calculo",
+      "unidad_medida",
+      "meta",
+      "valor_actual",
+      "tendencia",
+      "umbral_alerta",
+      "frecuencia_actualizacion",
+      "fuente_datos",
+      "responsable",
+      "visualizacion_tipo"
+    ],
+    "kpis_generales": [
+      "Revenue Growth Rate",
+      "Gross Profit Margin",
+      "EBITDA Margin",
+      "Net Profit Margin",
+      "Return on Equity (ROE)",
+      "Return on Assets (ROA)",
+      "Current Ratio",
+      "Quick Ratio",
+      "Debt to Equity Ratio",
+      "Inventory Turnover",
+      "Accounts Receivable Turnover",
+      "Customer Acquisition Cost (CAC)",
+      "Customer Lifetime Value (CLV)",
+      "Net Promoter Score (NPS)",
+      "Employee Satisfaction Index",
+      "On-Time Delivery %",
+      "Order Fulfillment Cycle Time",
+      "Overall Equipment Effectiveness (OEE)",
+      "First Pass Yield"
+    ]
+  },
+  "indicadores_financieros_valuacion": {
+    "categoria": "Indicadores Financieros para Valuación y Control Empresarial",
+    "indicadores_valuacion": [
+      "Enterprise Value (EV)",
+      "EV/EBITDA",
+      "EV/Revenue",
+      "P/E Ratio",
+      "P/B Ratio",
+      "EV/EBIT",
+      "Free Cash Flow (FCF)",
+      "FCF Yield",
+      "WACC (Weighted Average Cost of Capital)",
+      "Costo de Capital Propio (CAPM)",
+      "Beta de la empresa",
+      "Tasa de crecimiento perpetuo (g)",
+      "Terminal Value",
+      "NPV de proyectos",
+      "IRR"
+    ],
+    "indicadores_control": [
+      "EBITDA",
+      "EBIT",
+      "NOPAT",
+      "Cash Conversion Cycle (CCC)",
+      "Working Capital",
+      "Operating Cash Flow",
+      "Investing Cash Flow",
+      "Financing Cash Flow",
+      "Burn Rate (si startup)",
+      "Runway",
+      "Break-even Point",
+      "Contribution Margin",
+      "Operating Leverage"
+    ],
+    "variables_calculo": [
+      "ingresos",
+      "cogs",
+      "gastos_operativos",
+      "depreciacion_amortizacion",
+      "intereses",
+      "impuestos",
+      "capex",
+      "cambio_capital_trabajo",
+      "deuda_total",
+      "efectivo",
+      "acciones_en_circulacion",
+      "precio_accion",
+      "tasa_libre_riesgo",
+      "prima_riesgo_mercado",
+      "beta",
+      "estructura_capital"
+    ]
+  },
+  "metodologias_mckinsey": [
+    "McKinsey 7S Framework (Estrategia, Estructura, Sistemas, Valores Compartidos, Habilidades, Estilo, Personal)",
+    "MECE Principle (Mutually Exclusive, Collectively Exhaustive) para estructurar problemas",
+    "Pyramid Principle para comunicación y estructuración de reportes",
+    "Three Horizons of Growth (Horizonte 1: Core business, H2: Nuevos negocios, H3: Opciones futuras)",
+    "GE-McKinsey Matrix para análisis de portafolio de negocios/unidades",
+    "Issue Tree / Problem Solving Framework para desglose de problemas",
+    "Business System Framework",
+    "Industry Cost Curve",
+    "Strategic Control Map",
+    "End-to-End Process Mapping y Value Chain Analysis",
+    "Hypothesis-Driven Problem Solving",
+    "80/20 Principle aplicado a priorización"
+  ],
+  "normas_mexicanas": [
+    {
+      "norma": "CFDI 4.0 y Complementos (SAT)",
+      "puntos_evaluar": [
+        "Emisión correcta de CFDI con todos los campos obligatorios",
+        "Uso de complementos según operación (comercio exterior, nómina, etc.)",
+        "Timbrado y cancelación dentro de plazos",
+        "Almacenamiento y resguardo de XML/PDF"
+      ]
+    },
+    {
+      "norma": "Contabilidad Electrónica (SAT)",
+      "puntos_evaluar": [
+        "Envío mensual de balanzas de comprobación",
+        "Catálogo de cuentas alineado a NIF",
+        "Pólizas contables con detalle suficiente",
+        "Conciliación con estados de cuenta bancarios"
+      ]
+    },
+    {
+      "norma": "Reglas Generales de Comercio Exterior (SAT)",
+      "puntos_evaluar": [
+        "Cumplimiento de Anexo 2.4.1 (NOMs por fracción arancelaria)",
+        "Padrones de importadores/exportadores actualizados",
+        "Uso correcto de agentes aduanales y apoderados",
+        "Esquema de Certificación de Empresas (OEA) si aplica"
+      ]
+    },
+    {
+      "norma": "Ley Aduanera y Tarifa Arancelaria",
+      "puntos_evaluar": [
+        "Clasificación arancelaria correcta (fracción + NICO)",
+        "Determinación correcta de valor aduanal",
+        "Aplicación de preferencias arancelarias (tratados)",
+        "Cumplimiento de regulaciones no arancelarias"
+      ]
+    },
+    {
+      "norma": "NOMs de Etiquetado e Información Comercial (ej. NOM-050-SCFI)",
+      "puntos_evaluar": [
+        "Cumplimiento de etiquetado en productos importados",
+        "Información comercial obligatoria en español",
+        "Plazos para acreditación de NOM (hasta 30 días en algunos casos)"
+      ]
+    },
+    {
+      "norma": "LFT y Normas de Seguridad (STPS)",
+      "puntos_evaluar": [
+        "Condiciones generales de trabajo",
+        "Seguridad e higiene en el trabajo (NOM-001-STPS y relacionadas)",
+        "Capacitación obligatoria",
+        "Registro de accidentes y enfermedades"
+      ]
+    },
+    {
+      "norma": "Protección de Datos Personales (LFPDPPP / INAI)",
+      "puntos_evaluar": [
+        "Aviso de privacidad",
+        "Consentimiento para tratamiento de datos",
+        "Medidas de seguridad para datos personales",
+        "Derechos ARCO de titulares"
+      ]
+    },
+    {
+      "norma": "Normas AFAC para Aviación (si aplica módulo aeronáutico)",
+      "puntos_evaluar": [
+        "Permisos de operación (F-182, F-71 u otros)",
+        "Mantenimiento de aeronaves según reglamentos",
+        "Certificaciones de personal técnico",
+        "SMS (Safety Management System) si aplica"
+      ]
+    }
+  ],
+  "variables_transversales": [
+    "seguridad_de_la_informacion",
+    "control_accesos_roles",
+    "auditoria_logs",
+    "backup_recuperacion_desastres",
+    "integracion_bancaria_api",
+    "firma_electronica",
+    "notificaciones_alertas",
+    "reportes_exportables",
+    "multi_moneda",
+    "multi_empresa",
+    "multi_almacen",
+    "versionado_documentos",
+    "workflow_aprobaciones",
+    "mobile_responsive",
+    "api_rest_para_integraciones",
+    "cumplimiento_gdpr_si_aplica_internacional",
+    "sostenibilidad_esg_kpis"
+  ]
+}

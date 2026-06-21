@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "version": "32.0.0",
+    "fuente": "json-upload",
+    "empresa": "EBEN EZER AVIATION"
+  },
+  "empresa": {
+    "nombre": "EBEN EZER AVIATION",
+    "sucursal": "Culiacán HQ",
+    "periodo": "Jun 2026"
+  },
+  "dashboard": {
+    "kpisEjecutivos": [
+      {
+        "id": "ingresos",
+        "label": "Ingresos",
+        "value": 52000000,
+        "format": "currency",
+        "change": 15.0,
+        "status": "green"
+      }
+    ],
+    "resumenes": {
+      "financiero": { "ingresos": 52000000, "egresos": 31000000, "utilidad": 21000000, "margen": 40.4 }
+    }
+  },
+  "flightWatch": {
+    "periodoActivo": "2026",
+    "objetivos": []
+  },
+  "modulos": {}
+}

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EBEN EZER AVIATION - Business Management Department ERP">
+  <title>EBEN EZER AVIATION V33 | ERP</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eea-erp-dark-mode');
+        if (saved === 'true' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark-mode');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="modules.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="welcome-hero.css">
+  <link rel="stylesheet" href="kpi-module.css">
+  <link rel="stylesheet" href="talento-module.css">
+  <link rel="stylesheet" href="planeacion-module.css">
+  <link rel="stylesheet" href="finanzas-module.css">
+  <link rel="stylesheet" href="contabilidad-module.css">
+  <link rel="stylesheet" href="tesoreria-module.css">
+  <link rel="stylesheet" href="presupuestos-module.css">
+  <link rel="stylesheet" href="compras-module.css">
+  <link rel="stylesheet" href="inventarios-module.css">
+  <link rel="stylesheet" href="almacenes-module.css">
+  <link rel="stylesheet" href="logistica-module.css">
+  <link rel="stylesheet" href="transporte-module.css">
+  <link rel="stylesheet" href="ventas-module.css">
+  <link rel="stylesheet" href="crm-module.css">
+  <link rel="stylesheet" href="marketing-module.css">
+  <link rel="stylesheet" href="calidad-module.css">
+  <link rel="stylesheet" href="iso-module.css">
+  <link rel="stylesheet" href="riesgos-module.css">
+  <link rel="stylesheet" href="compliance-module.css">
+  <link rel="stylesheet" href="mantenimiento-module.css">
+  <link rel="stylesheet" href="produccion-module.css">
+  <link rel="stylesheet" href="manufactura-module.css">
+  <link rel="stylesheet" href="okrs-module.css">
+  <link rel="stylesheet" href="kpis-module.css">
+  <link rel="stylesheet" href="bi-module.css">
+  <link rel="stylesheet" href="analytics-module.css">
+  <link rel="stylesheet" href="configuracion-module.css">
+  <link rel="stylesheet" href="auditoria-module.css">
+  <link rel="stylesheet" href="flight-watch-module.css">
+  <link rel="stylesheet" href="calculadora-module.css">
+  <link rel="stylesheet" href="ia-asistente.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.45.2/dist/apexcharts.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js" defer></script>
+</head>
+<body>
+  <!-- PORTADA V31 — Satélite/Tierra · ERP estático -->
+  <div id="welcome-screen" class="welcome-screen hero-v31">
+    <div class="hero-earth-bg" aria-hidden="true"></div>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-erp-bg" aria-hidden="true">
+      <div class="hero-erp-letters" id="hero-erp-bg-letters">
+        <span>E</span><span>R</span><span>P</span>
+      </div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-logo-wrap">
+        <div class="hero-logo-glow" aria-hidden="true"></div>
+        <img src="EEA-logo.png" alt="Eben Ezer Aviation" class="hero-logo">
+      </div>
+
+      <h1 class="hero-company-name">EBEN EZER AVIATION</h1>
+      <p class="hero-slogan">A la altura de nuestra identidad, Ingeniería Aeronáutica</p>
+
+      <div class="hero-erp-main" id="hero-erp-main" aria-label="ERP">
+        <span class="erp-char">E</span>
+        <span class="erp-char">R</span>
+        <span class="erp-char">P</span>
+      </div>
+
+      <div class="hero-erp-line" aria-hidden="true"></div>
+
+      <button type="button" id="btn-enter-system" class="hero-enter-btn">
+        <span>Ingresar al Sistema</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <footer class="hero-copyright">
+      <strong>Eben Ezer Aviation</strong>
+      Todos los derechos reservados © 2026
+    </footer>
+  </div>
+
+  <!-- APLICACIÓN ERP -->
+  <div id="app-container" class="app-container hidden">
+    <!-- TOP BAR -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button class="btn-icon sidebar-toggle" id="sidebar-toggle" aria-label="Menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="global-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="search" id="global-search" placeholder="Búsqueda global (Ctrl+K)" autocomplete="off">
+          <kbd>Ctrl+K</kbd>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="topbar-meta">
+          <span class="meta-item" id="meta-date"></span>
+          <span class="meta-divider">|</span>
+          <span class="meta-item" id="meta-time"></span>
+          <span class="meta-divider">|</span>
+          <span class="meta-item"><strong id="meta-empresa">EBEN EZER AVIATION</strong></span>
+          <span class="meta-divider">|</span>
+          <span class="meta-item">Sucursal: <strong id="meta-sucursal">Culiacán HQ</strong></span>
+          <span class="meta-divider">|</span>
+          <span class="meta-item">Periodo: <strong id="meta-periodo">Jun 2026</strong></span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-icon" id="btn-quick-access" title="Acceso rápido">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </button>
+        <button class="btn-icon" id="btn-alerts" title="Alertas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge" id="alerts-count">3</span>
+        </button>
+        <button class="btn-icon" id="btn-notifications" title="Notificaciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge" id="notifications-count">7</span>
+        </button>
+        <button class="btn-icon" id="btn-darkmode" title="Modo oscuro">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <button class="btn-icon" id="btn-settings" title="Configuración">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="user-profile" id="user-profile">
+          <div class="user-avatar">HF</div>
+          <div class="user-info">
+            <span class="user-name">Ing. Haniel Fierros</span>
+            <span class="user-role">CEO / Director General</span>
+          </div>
+        </div>
+        <div class="topbar-brand">
+          <img src="EEA-logo.png" alt="EEA" class="topbar-logo">
+          <span class="topbar-legend">Departamento de Ingeniería Aeronáutica Aplicada</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEMÁFORO CORPORATIVO -->
+    <div class="traffic-light-bar" id="traffic-light-bar">
+      <span class="tl-label">Semáforo Corporativo:</span>
+      <span class="tl-item tl-red"><span class="tl-dot"></span>ROJO — Crítico</span>
+      <span class="tl-item tl-orange"><span class="tl-dot"></span>NARANJA — Urgente</span>
+      <span class="tl-item tl-yellow"><span class="tl-dot"></span>AMARILLO — Atención</span>
+      <span class="tl-item tl-blue"><span class="tl-dot"></span>AZUL — Seguimiento</span>
+      <span class="tl-item tl-green"><span class="tl-dot"></span>VERDE — Correcto</span>
+      <span class="tl-item tl-gray"><span class="tl-dot"></span>GRIS — Sin información</span>
+    </div>
+
+    <div class="app-body">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">EBEN EZER ERP</h2>
+          <p class="sidebar-version">v32.0.0</p>
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-status">
+            <span class="status-dot online"></span>
+            Sistema Operativo
+          </div>
+        </div>
+      </aside>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <main class="main-content" id="main-content">
+        <div class="breadcrumb-bar" id="breadcrumb-bar">
+          <nav class="breadcrumb" id="breadcrumb"></nav>
+          <div class="page-actions" id="page-actions"></div>
+        </div>
+        <div class="content-area" id="content-area"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+  <div id="modal-container" class="modal-container hidden"></div>
+
+  <!-- NOTIFICATION PANEL -->
+  <div id="notification-panel" class="notification-panel hidden"></div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="negocio-perfil.js" defer></script>
+  <script src="negocio-sync.js" defer></script>
+  <script src="sakura-loader.js" defer></script>
+  <script src="mock-data.js" defer></script>
+  <script src="datatables.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="filters.js" defer></script>
+  <script src="modals.js" defer></script>
+  <script src="notifications.js" defer></script>
+  <script src="darkmode.js" defer></script>
+  <script src="sidebar.js" defer></script>
+  <script src="dashboard.js" defer></script>
+  <script src="kpi-data.js" defer></script>
+  <script src="kpi-module.js" defer></script>
+  <script src="talento-data.js" defer></script>
+  <script src="talento-module.js" defer></script>
+  <script src="planeacion-data.js" defer></script>
+  <script src="planeacion-module.js" defer></script>
+  <script src="finanzas-data.js" defer></script>
+  <script src="finanzas-module.js" defer></script>
+  <script src="contabilidad-data.js" defer></script>
+  <script src="contabilidad-module.js" defer></script>
+  <script src="tesoreria-data.js" defer></script>
+  <script src="tesoreria-module.js" defer></script>
+  <script src="presupuestos-data.js" defer></script>
+  <script src="presupuestos-module.js" defer></script>
+  <script src="compras-data.js" defer></script>
+  <script src="compras-module.js" defer></script>
+  <script src="inventarios-data.js" defer></script>
+  <script src="inventarios-module.js" defer></script>
+  <script src="almacenes-data.js" defer></script>
+  <script src="almacenes-module.js" defer></script>
+  <script src="logistica-data.js" defer></script>
+  <script src="logistica-module.js" defer></script>
+  <script src="transporte-data.js" defer></script>
+  <script src="transporte-module.js" defer></script>
+  <script src="ventas-data.js" defer></script>
+  <script src="crm-data.js" defer></script>
+  <script src="marketing-data.js" defer></script>
+  <script src="comercial-sync.js" defer></script>
+  <script src="ventas-module.js" defer></script>
+  <script src="crm-module.js" defer></script>
+  <script src="marketing-module.js" defer></script>
+  <script src="calidad-data.js" defer></script>
+  <script src="iso-data.js" defer></script>
+  <script src="riesgos-data.js" defer></script>
+  <script src="compliance-data.js" defer></script>
+  <script src="grc-sync.js" defer></script>
+  <script src="calidad-module.js" defer></script>
+  <script src="iso-module.js" defer></script>
+  <script src="riesgos-module.js" defer></script>
+  <script src="compliance-module.js" defer></script>
+  <script src="mantenimiento-data.js" defer></script>
+  <script src="produccion-data.js" defer></script>
+  <script src="manufactura-data.js" defer></script>
+  <script src="industrial-sync.js" defer></script>
+  <script src="mantenimiento-module.js" defer></script>
+  <script src="produccion-module.js" defer></script>
+  <script src="manufactura-module.js" defer></script>
+  <script src="okrs-data.js" defer></script>
+  <script src="kpis-data.js" defer></script>
+  <script src="bi-data.js" defer></script>
+  <script src="analytics-data.js" defer></script>
+  <script src="intelligence-sync.js" defer></script>
+  <script src="okrs-module.js" defer></script>
+  <script src="kpis-module.js" defer></script>
+  <script src="bi-module.js" defer></script>
+  <script src="analytics-module.js" defer></script>
+  <script src="configuracion-data.js" defer></script>
+  <script src="ui-applier.js" defer></script>
+  <script src="configuracion-module.js" defer></script>
+  <script src="auditoria-data.js" defer></script>
+  <script src="auditoria-module.js" defer></script>
+  <script src="flight-watch-data.js" defer></script>
+  <script src="flight-watch-module.js" defer></script>
+  <script src="calculadora-module.js" defer></script>
+  <script src="ia-asistente.js" defer></script>
+  <script src="calc-engine.js" defer></script>
+  <script src="erp-data.js" defer></script>
+  <script src="data-core.js" defer></script>
+  <script src="ai-executive.js" defer></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="excel-import.js" defer></script>
+  <script src="modules.js" defer></script>
+  <script src="router.js" defer></script>
+  <script src="welcome.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
