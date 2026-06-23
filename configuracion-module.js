@@ -1,5 +1,5 @@
 /**
- * CONFIGURACIÓN MODULE V33 — Data Core · RESET · Carga JSON · Comité Ejecutivo IA
+ * CONFIGURACIÓN MODULE V34 — Data Core · RESET · Carga JSON · Comité Ejecutivo IA
  */
 const ConfiguracionModule = {
   route: 'configuracion', subRoute: 'dashboard', activeScope: 'user', _chartInst: {},
@@ -24,7 +24,7 @@ const ConfiguracionModule = {
   _nav() {
     const g = {};
     ConfiguracionData.MENUS.forEach(m => { (g[m.group] ||= []).push(m); });
-    return `<div class="cfg-sidebar-header"><h2>⚙️ Configuración UI/UX</h2><p>${ConfiguracionData.data.meta.empresa} · V33</p></div>
+    return `<div class="cfg-sidebar-header"><h2>⚙️ Configuración UI/UX</h2><p>${ConfiguracionData.data.meta.empresa} · V34</p></div>
       ${Object.entries(g).map(([gr, items]) => `<div class="cfg-nav-group"><div class="cfg-nav-title">${gr}</div>
         ${items.map(s => `<a href="#configuracion${s.id === 'dashboard' ? '' : '-' + s.id}" class="cfg-nav-item ${this.subRoute === s.id ? 'active' : ''}" data-sub="${s.id}">
           <i data-lucide="${s.icon}"></i>${s.label}</a>`).join('')}</div>`).join('')}`;
@@ -92,10 +92,10 @@ const ConfiguracionModule = {
   _dashboard(k, cfg) {
     const core = window.DataCore?.get?.() || window.ERPData || {};
     const erpFuente = core.meta?.fuente || 'local';
-    const erpVersion = core.meta?.version || '33.0.0';
+    const erpVersion = core.meta?.version || '34.0.0';
     const calc = core.calculados || {};
     const aiPanel = window.AIExecutive?.renderPanelHTML?.() || '';
-    return `${this._roleBar()}${this._header('Configuración ERP V33', 'Data Core · Motor de Cálculos · Comité Ejecutivo Virtual',
+    return `${this._roleBar()}${this._header('Configuración ERP V34', 'Data Core · Motor de Cálculos · Comité Ejecutivo Virtual',
       `<button class="cfg-btn cfg-btn-json" data-act="subir-json" title="Cargar JSON maestro">
          <i data-lucide="file-json"></i> Cargar JSON
        </button>
@@ -110,8 +110,8 @@ const ConfiguracionModule = {
         <div class="cfg-card-body">
           <p style="font-size:13px;line-height:1.7;margin:0 0 16px">
             Fuente activa: <strong>${erpFuente}</strong> · Versión: <strong>${erpVersion}</strong><br>
-            Un solo archivo <code>.json</code> actualiza <strong>todo el ERP</strong>. También puede importar Excel Maestro v3.1.
-            El <strong>Motor de Cálculos</strong> recalcula KPIs, semáforos y riesgos automáticamente tras cada carga.
+            Un archivo <code>.erpdata.json</code> (generado con <code>xlsx_to_erpdata.py</code> desde Maestro Escuela v10) actualiza <strong>todo el ERP</strong>.
+            Excel directo en navegador solo aplica a maestros legacy v3.1. El <strong>Motor de Cálculos</strong> recalcula KPIs, semáforos y riesgos tras cada carga.
           </p>
           <div class="cfg-import-actions">
             <button type="button" class="cfg-btn cfg-btn-json cfg-btn-json-lg" data-act="subir-json">

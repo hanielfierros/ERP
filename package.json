@@ -1,10 +1,11 @@
 {
-  "name": "erp-eben-ezer-aviation-v33",
-  "version": "33.0.0",
-  "description": "ERP Eben Ezer Aviation V33 — Data Core, CalcEngine, Comité Ejecutivo IA (Grok)",
+  "name": "erp-eben-ezer-aviation-v34",
+  "version": "34.0.0",
+  "description": "ERP EBEN EZER AVIATION V34 — Data Core, CalcEngine, Comité Ejecutivo IA (Grok)",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "start:8081": "node -e \"process.env.PORT='8081';require('./server.js')\""
   },
   "private": true
 }

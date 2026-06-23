@@ -28,19 +28,20 @@ const ERPModules = {
       proyectos: '📁', pmi: '📐', pmo: '📋',
       'planeacion-vision': '🔭', 'planeacion-mision': '🎯', 'planeacion-foda': '📊',
       'planeacion-cruzada': '🔀', 'planeacion-objetivos': '🏁', 'planeacion-bsc': '⚖️',
-      dashboard: '📊', 'flight-watch': '🛰️'
+      dashboard: '📊', 'flight-watch': '🛰️', 'ceo-eea': '👔'
     };
 
     const extraModules = [
       { id: 'dashboard', label: 'Dashboard Ejecutivo', icon: '📊', group: 'Principal' },
-      { id: 'flight-watch', label: 'Flight Watch', icon: '🛰️', group: 'Principal', submodules: ['Timeline Gantt', 'Roadmap Estratégico', 'Mapa de Calor', 'Riesgos & Auditorías', 'KPIs & BSC', 'Presupuesto', 'Centro de Comando'] },
+      { id: 'flight-watch', label: 'Flight Watch', icon: '🛰️', group: 'Principal', submodules: ['Timeline Gantt', 'Roadmap Estratégico', 'Mapa de Calor', 'Riesgos & Auditorías', 'KPIs & BSC', 'Presupuesto', 'Centro de Comando', 'CEO EEA'] },
+      { id: 'ceo-eea', label: 'CEO EEA', icon: '👔', group: 'Principal', submodules: ['CIEE', 'Consejo Directivo', 'Simulaciones', 'Alertas', 'Mercado'] },
       { id: 'planeacion-vision', label: 'Visión', icon: '🔭', group: 'Estrategia' },
       { id: 'planeacion-mision', label: 'Misión', icon: '🎯', group: 'Estrategia' },
       { id: 'planeacion-foda', label: 'Análisis FODA', icon: '📊', group: 'Estrategia' },
       { id: 'planeacion-cruzada', label: 'Matriz Cruzada', icon: '🔀', group: 'Estrategia' },
       { id: 'planeacion-objetivos', label: 'Objetivos Estratégicos', icon: '🏁', group: 'Estrategia' },
       { id: 'planeacion-bsc', label: 'Balanced Scorecard', icon: '⚖️', group: 'Estrategia' },
-      { id: 'calculadora', label: 'Calculadora', icon: '🧮', group: 'Herramientas' },
+      { id: 'calculadora', label: 'Calculadora Financiera Inteligente', icon: '🧮', group: 'Finanzas' },
       { id: 'finanzas', label: 'Finanzas', icon: '💰', group: 'Finanzas' },
       { id: 'contabilidad', label: 'Contabilidad', icon: '📒', group: 'Finanzas' },
       { id: 'tesoreria', label: 'Tesorería', icon: '🏦', group: 'Finanzas' },
@@ -140,6 +141,9 @@ const ERPModules = {
     if (window.FlightWatchModule?.isFlightWatchRoute(moduleId)) {
       return FlightWatchModule.render(moduleId);
     }
+    if (window.CeoEeaModule?.isCeoRoute(moduleId)) {
+      return CeoEeaModule.render(moduleId || 'ceo-eea');
+    }
     if (window.KpisModule?.isKpisRoute(moduleId)) {
       return KpisModule.render(moduleId);
     }
@@ -222,7 +226,7 @@ const ERPModules = {
       return AuditoriaModule.render(moduleId);
     }
     if (window.CalculadoraModule?.isCalculadoraRoute(moduleId)) {
-      return CalculadoraModule.render(moduleId);
+      return CalculadoraModule.render(moduleId || 'calculadora');
     }
     const mod = this.moduleMap[moduleId];
     if (!mod || !area) {

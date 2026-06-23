@@ -1,7 +1,7 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
  *  ERP DATA — FUENTE CENTRALIZADA DE DATOS ESTÁTICOS Y SEMILLA
- *  ERP Eben Ezer Aviation V33 (capa legacy — DataCore es la fuente de verdad)
+ *  ERP EBEN EZER AVIATION V34 (capa legacy — DataCore es la fuente de verdad)
  * ═══════════════════════════════════════════════════════════════════════════════
  *
  *  ¿QUÉ SE CENTRALIZÓ Y POR QUÉ?
@@ -354,7 +354,7 @@ function _cargarDatosLocales() {
 
   return {
     meta: {
-      version: '33.0.0',
+      version: '34.0.0',
       erp: 'ERP Eben Ezer Aviation',
       empresa: 'EBEN EZER AVIATION',
       ciudad: 'Culiacán',
@@ -512,13 +512,19 @@ function _hidratarProxies(ERPData) {
       MockData.empresa = { ...MockData.empresa, ...ERPData.empresa };
     }
     const d = ERPData.dashboard || {};
-    if (d.kpisEjecutivos)   MockData.kpisEjecutivos   = JSON.parse(JSON.stringify(d.kpisEjecutivos));
-    if (d.resumenes)        MockData.resumenes        = JSON.parse(JSON.stringify(d.resumenes));
-    if (d.okrs)             MockData.okrs             = JSON.parse(JSON.stringify(d.okrs));
-    if (d.ticker)           MockData.ticker           = JSON.parse(JSON.stringify(d.ticker));
-    if (d.notificaciones)   MockData.notificaciones   = JSON.parse(JSON.stringify(d.notificaciones));
-    if (d.alertas)          MockData.alertas          = JSON.parse(JSON.stringify(d.alertas));
-    if (d.pipelineStages)   MockData.pipelineStages   = JSON.parse(JSON.stringify(d.pipelineStages));
+    const imported = typeof esDatosNegocioImportado === 'function' && esDatosNegocioImportado(ERPData);
+    const copyDash = (key, mockKey) => {
+      if (imported || d[key] !== undefined) {
+        MockData[mockKey || key] = JSON.parse(JSON.stringify(d[key] ?? (Array.isArray(MockData[mockKey || key]) ? [] : {})));
+      }
+    };
+    copyDash('kpisEjecutivos');
+    copyDash('resumenes');
+    copyDash('okrs');
+    copyDash('ticker');
+    copyDash('notificaciones');
+    copyDash('alertas');
+    copyDash('pipelineStages');
   }
 
   /* ── Flight Watch: actualizar globales FW_* in-place (conserva referencias) ── */
@@ -588,7 +594,7 @@ function _hidratarProxies(ERPData) {
    ═══════════════════════════════════════════════════════════════════════════════ */
 
 /** Clave localStorage para datos ERP subidos o guardados */
-const ERP_DATA_STORAGE_KEY = 'eea-erp-data-v32';
+const ERP_DATA_STORAGE_KEY = 'eea-erp-data-v34';
 
 /** Claves cuyos objetos hijos se reemplazan por completo (no fusionan sub-claves) */
 const _ERP_REPLACE_OBJECT_KEYS = new Set([
@@ -679,6 +685,11 @@ function _prepararImportacionNegocio(parsed) {
     meta: {
       ...local.meta,
       ...(parsed.meta || {}),
+      version: parsed.meta?.version || '34.0.0',
+      erp: 'ERP Eben Ezer Aviation V34',
+      fuente: parsed.meta?.fuente || 'json-upload',
+      plantilla: parsed.meta?.plantilla || '',
+      importadoEn: parsed.meta?.importadoEn || new Date().toISOString(),
       cargadoEn: new Date().toISOString()
     },
     empresa: JSON.parse(JSON.stringify(parsed.empresa || local.empresa)),
@@ -722,12 +733,12 @@ function _sincronizarNegocioDesdeERPData(ERPData) {
     NegocioPerfil.periodo.etiqueta = emp.periodo || NegocioPerfil.periodo.etiqueta;
   }
   if (NegocioPerfil.erp) {
-    NegocioPerfil.erp.titulo_pagina = `${emp.nombre} | EBEN EZER ERP V33`;
+    NegocioPerfil.erp.titulo_pagina = `${emp.nombre} | EBEN EZER ERP V34`;
     NegocioPerfil.erp.subtitulo_bienvenida = emp.giro || NegocioPerfil.erp.subtitulo_bienvenida;
     NegocioPerfil.erp.tagline_caso = `${emp.nombre} — ${emp.giro || ''} · ${emp.ciudad || ''}, ${emp.estado || ''}`.trim();
     NegocioPerfil.erp.mensaje_toast = `Bienvenido — ${emp.nombre}`;
     NegocioPerfil.erp.logo = emp.logo || NegocioPerfil.erp.logo;
-    NegocioPerfil.erp.version = 'v33.0.0';
+    NegocioPerfil.erp.version = 'v34.0.0';
   }
 }
 
@@ -777,6 +788,41 @@ function _cargarERPDataLocal() {
     console.warn('ERPData: error al leer localStorage', e);
     return null;
   }
+}
+
+/**
+ * Borra cachés por módulo en localStorage al importar un negocio nuevo.
+ * Sin esto, Finanzas/Ventas/CRM siguen mostrando la semilla anterior (ej. sushi/restaurante).
+ */
+function _limpiarCachesModulosImportacion() {
+  const preserve = new Set(['eea-data-core-v34', 'eea-data-core-v33', 'eea-erp-data-v34', 'eea-erp-data-v32', ERP_DATA_STORAGE_KEY]);
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('eea-') && !preserve.has(k)) keys.push(k);
+  }
+  keys.forEach(k => {
+    try { localStorage.removeItem(k); } catch (_) {}
+  });
+}
+
+/**
+ * Reinicia *-Data.js tras importación para que lean ERPData.modulos y no la semilla en memoria.
+ */
+function _reiniciarModulosTrasImportacion() {
+  Object.keys(window).forEach(key => {
+    if (!key.endsWith('Data') || !window[key] || typeof window[key] !== 'object') return;
+    const mod = window[key];
+    if (typeof mod.init !== 'function') return;
+    try {
+      if ('data' in mod) mod.data = null;
+      mod.init();
+      if (typeof mod._recalcAll === 'function') mod._recalcAll();
+      if (typeof mod._recalcSaldos === 'function') mod._recalcSaldos();
+    } catch (e) {
+      console.warn('ERPData: reinicio módulo', key, e.message);
+    }
+  });
 }
 
 /**
@@ -840,6 +886,22 @@ function _sincronizarModulosDesdeERPData(ERPData) {
 }
 
 /**
+ * Post-importación negocio: limpia cachés por módulo, hidrata proxies y reinicia *-Data.js.
+ */
+function _postImportacionNegocio(ERPData) {
+  _normalizarEstructuraImportada(ERPData);
+  _limpiarCachesModulosImportacion();
+  window.ERPData = ERPData;
+  _sincronizarNegocioDesdeERPData(ERPData);
+  _hidratarProxies(ERPData);
+  _sincronizarModulosDesdeERPData(ERPData);
+  _reiniciarModulosTrasImportacion();
+  if (typeof IntelligenceSync !== 'undefined' && IntelligenceSync.recalcFromErp) {
+    IntelligenceSync.recalcFromErp();
+  }
+}
+
+/**
  * Aplica un objeto ERPData al sistema: hidrata proxies, sincroniza módulos y persiste.
  * @param {object} ERPData — estructura completa o parcial fusionada
  * @param {{ fuente?: string, persist?: boolean }} opts
@@ -856,17 +918,22 @@ async function aplicarDatosERP(ERPData, opts = {}) {
   ERPData.meta = ERPData.meta || {};
   ERPData.meta.cargadoEn = new Date().toISOString();
   ERPData.meta.fuente = opts.fuente || ERPData.meta.fuente || 'aplicado';
-  if (!ERPData.meta.version) ERPData.meta.version = '33.0.0';
+  if (!ERPData.meta.version) ERPData.meta.version = '34.0.0';
+  ERPData.meta.erp = ERPData.meta.erp || 'ERP Eben Ezer Aviation V34';
 
   if (typeof CalcEngine !== 'undefined') CalcEngine.recalculateAll(ERPData);
 
-  _sincronizarNegocioDesdeERPData(ERPData);
-  _hidratarProxies(ERPData);
-  _sincronizarModulosDesdeERPData(ERPData);
+  if (esImport) {
+    _postImportacionNegocio(ERPData);
+  } else {
+    _sincronizarNegocioDesdeERPData(ERPData);
+    _hidratarProxies(ERPData);
+    _sincronizarModulosDesdeERPData(ERPData);
+  }
 
   window.ERPData = ERPData;
   if (typeof DataCore !== 'undefined' && DataCore.get() !== ERPData) {
-    try { localStorage.setItem('eea-data-core-v33', JSON.stringify(ERPData)); } catch (_) {}
+    try { localStorage.setItem(DataCore.STORAGE_KEY || 'eea-data-core-v34', JSON.stringify(ERPData)); } catch (_) {}
   }
 
   if (opts.persist !== false) {

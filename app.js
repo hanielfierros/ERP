@@ -1,4 +1,4 @@
-/* EBEN EZER AVIATION ERP V33 — Data Core + CalcEngine + AI Executive */
+/* EBEN EZER AVIATION ERP V35 — Data Core + CalcEngine + AI Executive + CEO EEA */
 const App = {
   clockInterval: null,
   sakuraData: null,
@@ -9,7 +9,7 @@ const App = {
       await SakuraData.load();
       this.sakuraData = SakuraData.data;
 
-      /* V33: Data Core como única fuente de verdad */
+      /* V34: Data Core como única fuente de verdad */
       if (typeof DataCore !== 'undefined') {
         await DataCore.init();
       } else if (typeof cargarDatosERP === 'function') {
@@ -35,8 +35,9 @@ const App = {
       Sidebar.init();
       Router.init();
 
-      /* V33: Comité Ejecutivo Virtual (independiente del chat ia-asistente.js) */
+      /* V35: Comité Ejecutivo Virtual + CEO EEA (independientes del chat ia-asistente.js) */
       if (typeof AIExecutive !== 'undefined') AIExecutive.init();
+      if (typeof CeoEeaData !== 'undefined') CeoEeaData.init();
 
       /* Recalcular y propagar en tiempo real ante cambios del Data Core */
       if (typeof DataCore !== 'undefined') {
@@ -64,8 +65,8 @@ const App = {
     const route = window.location.hash.slice(1) || 'dashboard';
     Router.navigate(route);
     if (window.IaAsistente) IaAsistente.init();
-    const msg = window.NegocioSync?.getMensajeBienvenida?.() || 'Bienvenido — EBEN EZER ERP V33';
-    Notifications.toast(msg + ' · Data Core V33 · Comité Ejecutivo IA activo');
+    const msg = window.NegocioSync?.getMensajeBienvenida?.() || 'Bienvenido — EBEN EZER ERP V35';
+    Notifications.toast(msg + ' · Data Core V35 · CEO EEA · Comité Ejecutivo IA');
   },
 
   updateMetaFromSakura() {

@@ -20,7 +20,7 @@
 .cfg-btn-primary:hover { background: var(--primary-hover); color: #fff; }
 .cfg-btn-sm { padding: 5px 10px; font-size: 11px; }
 
-/* V33 — Botón AZUL para carga JSON maestro */
+/* V34 — Botón AZUL para carga JSON maestro */
 .cfg-btn-json {
   background: #007AFF;
   color: #fff;
@@ -38,7 +38,7 @@
   box-shadow: 0 4px 14px rgba(0, 122, 255, 0.45);
 }
 
-/* V33 — Botón ROJO RESET total del ERP */
+/* V34 — Botón ROJO RESET total del ERP */
 .cfg-btn-reset {
   background: #DC2626;
   color: #fff;
@@ -79,7 +79,7 @@
   font-weight: 700;
 }
 
-/* V33 — Panel Comité Ejecutivo Virtual */
+/* V34 — Panel Comité Ejecutivo Virtual */
 .ai-exec-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; background: var(--bg-primary); margin-top: 12px; }
 .ai-exec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .ai-exec-header h3 { font-size: 15px; font-weight: 700; margin: 0; }

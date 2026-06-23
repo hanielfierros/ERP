@@ -4,6 +4,20 @@ const Dashboard = {
     return window.ERPData?.empresa || MockData.empresa || {};
   },
 
+  _dash() {
+    const core = window.DataCore?.get?.() || window.ERPData || {};
+    const d = core.dashboard || {};
+    return {
+      resumenes: Object.keys(d.resumenes || {}).length ? d.resumenes : (MockData.resumenes || {}),
+      kpisEjecutivos: (d.kpisEjecutivos && d.kpisEjecutivos.length) ? d.kpisEjecutivos : (MockData.kpisEjecutivos || []),
+      okrs: (d.okrs && d.okrs.length) ? d.okrs : (MockData.okrs || []),
+      pipelineStages: (d.pipelineStages && d.pipelineStages.length) ? d.pipelineStages : (MockData.pipelineStages || []),
+      ticker: d.ticker || MockData.ticker || [],
+      notificaciones: d.notificaciones || MockData.notificaciones || [],
+      alertas: d.alertas || MockData.alertas || []
+    };
+  },
+
   _resumenCardConfigs() {
     const fmt = (v, f) => MockData.formatValue(v, f);
     return {
@@ -102,8 +116,9 @@ const Dashboard = {
     const area = document.getElementById('content-area');
     if (!area) return;
     const emp = this._empresa();
-    const r = MockData.resumenes || {};
-    const kpis = MockData.kpisEjecutivos || [];
+    const dash = this._dash();
+    const r = dash.resumenes;
+    const kpis = dash.kpisEjecutivos;
     const summaryCards = this._buildSummaryCards(r);
     const radialCharts = [
       { key: 'inventario', id: 'chart-inventario', title: '📦 Inventarios', label: 'Precisión Inventario', field: 'precision' },
@@ -161,7 +176,7 @@ const Dashboard = {
             <div class="dashboard-section-header"><h3>🎯 Pipeline Comercial</h3></div>
             <div class="dashboard-section-body">
               <div class="pipeline-stages">
-                ${MockData.pipelineStages.map(s => `
+                ${dash.pipelineStages.map(s => `
                   <div class="pipeline-stage">
                     <div class="stage-count">${s.count}</div>
                     <div class="stage-label">${s.label}</div>
@@ -175,7 +190,7 @@ const Dashboard = {
           <div class="dashboard-section">
             <div class="dashboard-section-header"><h3>📋 OKRs Corporativos</h3></div>
             <div class="dashboard-section-body">
-              ${MockData.okrs.map(o => `
+              ${dash.okrs.map(o => `
                 <div class="okr-progress">
                   <div class="okr-header"><span>${o.objetivo}</span><span>${o.progreso}%</span></div>
                   <div class="okr-bar"><div class="okr-fill" style="width:${o.progreso}%"></div></div>
@@ -218,7 +233,7 @@ const Dashboard = {
   },
 
   getModuleSummaries() {
-    const r = MockData.resumenes || {};
+    const r = this._dash().resumenes;
     const configs = this._buildModuleSummaryConfigs();
     const order = Object.keys(configs);
     return order
@@ -242,17 +257,18 @@ const Dashboard = {
 
     Charts.renderForecast('chart-forecast');
 
+    const dash = this._dash();
     Charts.renderBar('chart-pipeline', {
-      labels: MockData.pipelineStages.map(s => s.label),
-      datasets: [{ label: 'Valor', data: MockData.pipelineStages.map(s => s.value / 1000000), color: Charts.colors.primary }]
+      labels: dash.pipelineStages.map(s => s.label),
+      datasets: [{ label: 'Valor', data: dash.pipelineStages.map(s => s.value / 1000000), color: Charts.colors.primary }]
     });
 
-    MockData.kpisEjecutivos.forEach(k => {
+    dash.kpisEjecutivos.forEach(k => {
       const el = document.getElementById(`spark-${k.id}`);
       if (el) Charts.renderSparkline(`spark-${k.id}`, k.sparkline, Charts.colors[k.status === 'green' ? 'green' : k.status === 'red' ? 'red' : 'primary']);
     });
 
-    const r = MockData.resumenes || {};
+    const r = this._dash().resumenes;
     const radial = [
       { id: 'chart-inventario', key: 'inventario', field: 'precision', label: 'Precisión Inventario', color: Charts.colors.green },
       { id: 'chart-aduanas', key: 'aduanas', field: 'cumplimiento', label: 'Cumplimiento Aduanas', color: Charts.colors.primary },

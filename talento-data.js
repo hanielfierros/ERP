@@ -51,6 +51,14 @@ const TalentoData = {
   enrollments: null,
 
   init() {
+    const imported = window.ERPData?.modulos?.talento;
+    if (imported?.employees?.length) {
+      this.employees = imported.employees;
+      this.payroll = imported.payroll || imported.nomina || this.generatePayroll(this.employees);
+      this.courses = imported.courses || imported.cursos || this.generateCourses();
+      this.enrollments = imported.enrollments || imported.inscripciones || this.generateEnrollments(this.employees, this.courses);
+      return;
+    }
     if (this.employees) return;
     this.employees = this.generateEmployees();
     this.payroll = this.generatePayroll(this.employees);

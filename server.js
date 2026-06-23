@@ -1,12 +1,14 @@
 /**
- * ERP Eben Ezer Aviation V3 — Servidor local (opcional)
- * Sirve archivos estáticos + API desde sakura-data.json
+ * ERP Eben Ezer Aviation V35 — Servidor local
+ * Sirve archivos estáticos + API legacy desde sakura-data.json
  */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 8080;
+const ERP_VERSION = '35.0.0';
+const BASE_PORT = Number(process.env.PORT) || 8080;
+const MAX_PORT_TRIES = 10;
 const ROOT = __dirname;
 const MIME = {
   '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css',
@@ -22,7 +24,7 @@ function loadSakura() {
   return sakuraCache;
 }
 
-const server = http.createServer((req, res) => {
+function handleRequest(req, res) {
   const url = req.url.split('?')[0];
 
   if (url.startsWith('/api/')) {
@@ -45,16 +47,29 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(file);
   res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream');
   fs.createReadStream(file).pipe(res);
-});
+}
 
-server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    console.log(`ERP V16 ya está activo en http://localhost:${PORT}`);
-    console.log('Abre esa URL en el navegador. Para reiniciar, cierra el proceso node que usa ese puerto.');
-    console.log('Alternativa: PORT=8081 npm start');
-    process.exit(0);
-  }
-  throw err;
-});
+function startServer(port, attempt) {
+  const server = http.createServer(handleRequest);
 
-server.listen(PORT, () => console.log(`ERP V16: http://localhost:${PORT}`));
+  server.once('error', (err) => {
+    if (err.code === 'EADDRINUSE' && attempt < MAX_PORT_TRIES - 1) {
+      startServer(port + 1, attempt + 1);
+      return;
+    }
+    if (err.code === 'EADDRINUSE') {
+      console.error(`No hay puertos libres entre ${BASE_PORT} y ${BASE_PORT + MAX_PORT_TRIES - 1}.`);
+      process.exit(1);
+    }
+    throw err;
+  });
+
+  server.listen(port, () => {
+    console.log(`ERP Eben Ezer Aviation V35 (${ERP_VERSION}): http://localhost:${port}`);
+    if (port !== BASE_PORT) {
+      console.log(`Puerto ${BASE_PORT} ocupado — usando ${port} automáticamente.`);
+    }
+  });
+}
+
+startServer(BASE_PORT, 0);

@@ -1,7 +1,7 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
- *  DATA CORE V33 — Única Fuente de Verdad del ERP
- *  ERP Eben Ezer Aviation V33
+ *  DATA CORE V34 — Única Fuente de Verdad del ERP
+ *  ERP EBEN EZER AVIATION V34
  * ═══════════════════════════════════════════════════════════════════════════════
  *
  *  Todos los módulos leen y escriben EXCLUSIVAMENTE a través de DataCore.
@@ -10,8 +10,10 @@
 const DataCore = (function () {
   'use strict';
 
-  const STORAGE_KEY = 'eea-data-core-v33';
-  const LEGACY_KEY = 'eea-erp-data-v32';
+  const STORAGE_KEY = 'eea-data-core-v34';
+  const LEGACY_KEYS = ['eea-erp-data-v34', 'eea-data-core-v33', 'eea-erp-data-v32'];
+  const ERP_VERSION = '34.0.0';
+  const ERP_LABEL = 'ERP Eben Ezer Aviation V34';
 
   const MODULE_KEYS = [
     'finanzas', 'contabilidad', 'tesoreria', 'presupuestos', 'compras', 'inventarios',
@@ -56,8 +58,8 @@ const DataCore = (function () {
   function _defaultState() {
     return {
       meta: {
-        version: '33.0.0',
-        erp: 'ERP Eben Ezer Aviation V33',
+        version: ERP_VERSION,
+        erp: ERP_LABEL,
         fuente: 'local',
         cargadoEn: new Date().toISOString()
       },
@@ -134,8 +136,9 @@ const DataCore = (function () {
 
   function _persist() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(_state));
-      localStorage.setItem(LEGACY_KEY, JSON.stringify(_state));
+      const json = JSON.stringify(_state);
+      localStorage.setItem(STORAGE_KEY, json);
+      LEGACY_KEYS.forEach(k => { try { localStorage.setItem(k, json); } catch (_) {} });
       return true;
     } catch (e) {
       console.warn('DataCore: error al persistir', e);
@@ -145,8 +148,16 @@ const DataCore = (function () {
 
   function _loadPersisted() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
-      return raw ? JSON.parse(raw) : null;
+      for (const key of [STORAGE_KEY, ...LEGACY_KEYS]) {
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        if (key !== STORAGE_KEY) {
+          try { localStorage.setItem(STORAGE_KEY, raw); } catch (_) {}
+        }
+        return parsed;
+      }
+      return null;
     } catch (e) {
       console.warn('DataCore: error al leer persistencia', e);
       return null;
@@ -211,9 +222,10 @@ const DataCore = (function () {
 
     async loadFromJSON(entrada) {
       const parsed = typeof entrada === 'string' ? JSON.parse(entrada) : entrada;
+      const isBusiness = _isBusinessImport(parsed);
       let next;
 
-      if (_isBusinessImport(parsed)) {
+      if (isBusiness) {
         if (typeof _prepararImportacionNegocio === 'function') {
           next = _prepararImportacionNegocio(parsed);
         } else {
@@ -229,14 +241,22 @@ const DataCore = (function () {
       }
 
       next.meta = next.meta || {};
-      next.meta.fuente = parsed.meta?.fuente || 'json-upload';
-      next.meta.version = '33.0.0';
+      next.meta.fuente = parsed.meta?.fuente || next.meta.fuente || 'json-upload';
+      next.meta.version = parsed.meta?.version || ERP_VERSION;
+      next.meta.erp = ERP_LABEL;
+      next.meta.plantilla = parsed.meta?.plantilla || next.meta.plantilla || '';
+      next.meta.importadoEn = parsed.meta?.importadoEn || new Date().toISOString();
       next.meta.cargadoEn = new Date().toISOString();
 
       _state = next;
       _state = _recalculate();
       _persist();
-      _hydrateLegacy();
+
+      if (isBusiness && typeof _postImportacionNegocio === 'function') {
+        _postImportacionNegocio(_state);
+      } else {
+        _hydrateLegacy();
+      }
       _notify('import', { fuente: _state.meta.fuente });
 
       if (typeof AIExecutive !== 'undefined') {
@@ -261,7 +281,8 @@ const DataCore = (function () {
       }
 
       _state.meta = _state.meta || {};
-      _state.meta.version = '33.0.0';
+      if (!_state.meta.version) _state.meta.version = ERP_VERSION;
+      if (!_state.meta.erp) _state.meta.erp = ERP_LABEL;
       _state = _recalculate();
       _persist();
       _hydrateLegacy();
@@ -289,7 +310,8 @@ const DataCore = (function () {
         if (typeof _registrarModulosERP === 'function') _registrarModulosERP(_state);
       }
       _state.meta.fuente = 'reset';
-      _state.meta.version = '33.0.0';
+      _state.meta.version = ERP_VERSION;
+      _state.meta.erp = ERP_LABEL;
       _state = _recalculate();
       _persist();
       _hydrateLegacy();
@@ -317,13 +339,33 @@ const DataCore = (function () {
       const pairs = {
         finanzas: 'FinanzasData', contabilidad: 'ContabilidadData', tesoreria: 'TesoreriaData',
         presupuestos: 'PresupuestosData', compras: 'ComprasData', inventarios: 'InventariosData',
-        ventas: 'VentasData', crm: 'CrmData', riesgos: 'RiesgosData', planeacion: 'PlaneacionData'
+        almacenes: 'AlmacenesData', logistica: 'LogisticaData', transporte: 'TransporteData',
+        ventas: 'VentasData', crm: 'CrmData', marketing: 'MarketingData', calidad: 'CalidadData',
+        iso: 'IsoData', riesgos: 'RiesgosData', compliance: 'ComplianceData',
+        mantenimiento: 'MantenimientoData', produccion: 'ProduccionData', manufactura: 'ManufacturaData',
+        okrs: 'OkrsData', kpis: 'KpisData', bi: 'BiData', analytics: 'AnalyticsData',
+        auditoria: 'AuditoriaData', planeacion: 'PlaneacionData', configuracion: 'ConfiguracionData'
       };
       Object.entries(pairs).forEach(([clave, ref]) => {
         const mod = window[ref];
         if (mod?.data) _state.modulos[clave] = _clone(mod.data);
         else if (mod?.state) _state.modulos[clave] = _clone(mod.state);
       });
+      if (typeof TalentoData !== 'undefined' && TalentoData.employees) {
+        _state.modulos.talento = _clone({
+          employees: TalentoData.employees,
+          payroll: TalentoData.payroll,
+          courses: TalentoData.courses,
+          enrollments: TalentoData.enrollments
+        });
+      }
+      if (typeof PlaneacionData !== 'undefined' && PlaneacionData.state) {
+        _state.modulos.planeacion = _clone(PlaneacionData.state);
+        _state.planeacion = _clone(PlaneacionData.state);
+      }
+      if (_state.flightWatch) {
+        _state.modulos.flightWatch = _clone(_state.flightWatch);
+      }
       _recalculate();
       _persist();
     }

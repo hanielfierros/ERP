@@ -66,7 +66,8 @@ const Sidebar = {
         || (r === 'kpis' && route.startsWith('kpis'))
         || (r === 'bi' && route.startsWith('bi'))
         || (r === 'analytics' && route.startsWith('analytics'))
-        || (r === 'calculadora' && route.startsWith('calculadora'));
+        || (r === 'calculadora' && route.startsWith('calculadora'))
+        || (r === 'ceo-eea' && route.startsWith('ceo-eea'));
       btn.classList.toggle('active', active);
     });
   }

@@ -1,7 +1,8 @@
 /**
  * Excel Maestro → ERPData JSON
- * Compatible con ERP_EbenEzer_Master_Data_v3 y v3_1
- * ERP Eben Ezer Aviation V32
+ * Compatible con ERP_EbenEzer_Master_Data_v3 y v3_1 (legacy en navegador).
+ * Maestro Escuela v10 → usar xlsx_to_erpdata.py y subir JSON en Configuración.
+ * ERP Eben Ezer Aviation V34
  */
 const ExcelImport = (function () {
   'use strict';
@@ -550,10 +551,21 @@ const ExcelImport = (function () {
     return XLSX.read(buffer, { type: 'array', cellDates: true });
   }
 
+  function esExcelMaestroV10(workbook) {
+    const names = workbook?.SheetNames || [];
+    return names.some(n => /^00_(Instrucciones|Hojas_Opcionales|Mapas_Datos)/.test(n))
+      || names.includes('KPI_Config') || names.includes('AUD_Campanas');
+  }
+
   async function cargarDatosDesdeExcel(file) {
     if (!file) throw new Error('No se proporcionó archivo');
     const buffer = await file.arrayBuffer();
     const wb = readWorkbookFromArrayBuffer(buffer);
+    if (esExcelMaestroV10(wb)) {
+      throw new Error(
+        'Maestro Escuela v10 detectado. Ejecute xlsx_to_erpdata.py y suba el archivo .erpdata.json en Configuración → Subir JSON Maestro.'
+      );
+    }
     const erpPayload = convertirExcelAERPData(wb);
     if (typeof cargarDatosDesdeJSON !== 'function') {
       throw new Error('cargarDatosDesdeJSON no disponible — cargue erp-data.js primero');

@@ -1,6 +1,7 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
- *  AI EXECUTIVE V33 — Comité Ejecutivo Virtual (Grok vía Dominius API)
+ *  AI EXECUTIVE V35 — Comité Ejecutivo Virtual (Grok vía Dominius API)
+ *  Complementado por módulo UI CEO EEA (ceo-eea-module.js) — solo lectura en Data Core
  *  CEO · CFO · COO · CHRO · CMO · Director de Planeación
  *
  *  NOTA: El chat flotante (ia-asistente.js) permanece intacto e independiente.
@@ -13,7 +14,7 @@ const AIExecutive = (function () {
   const CONFIG = {
     API_BASE: 'https://dominius-api.onrender.com',
     CHAT_ENDPOINT: '/chat',
-    STORAGE_KEY: 'eea-ai-executive-v33',
+    STORAGE_KEY: 'eea-ai-executive-v35',
     ANALYSIS_INTERVAL_MS: 300000,
     REQUEST_TIMEOUT_MS: 120000
   };
@@ -68,7 +69,7 @@ const AIExecutive = (function () {
     const emp = core.empresa || {};
     const parts = [];
 
-    parts.push('=== COMITÉ EJECUTIVO VIRTUAL — ERP V33 ===');
+    parts.push('=== COMITÉ EJECUTIVO VIRTUAL — ERP V35 / CEO EEA ===');
     parts.push(`Empresa: ${emp.nombre || 'N/D'} | ${emp.giro || ''}`);
     parts.push(`Periodo: ${emp.periodo || ''} | Moneda: ${emp.moneda || 'MXN'}`);
     parts.push(`Fecha análisis: ${new Date().toLocaleString('es-MX')}`);

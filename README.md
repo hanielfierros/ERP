@@ -1,8 +1,16 @@
-# ERP Eben Ezer Aviation V33
+﻿# ERP EBEN EZER AVIATION V34
 
 Refactorización total con **arquitectura de datos centralizada**, **motor de cálculos** e **integración interna de IA ejecutiva (Grok)**.
 
-## Arquitectura V33
+## Novedades V34
+
+- Integración completa con **Maestro Escuela v10** (`excel-maestro-v10.0` → `.erpdata.json`)
+- Post-importación: limpia cachés de módulos, reinicia `*-Data.js` e hidrata dashboard
+- Excel v10 en navegador redirige a `xlsx_to_erpdata.py` (Smart Import solo en Python)
+- Dashboard lee `DataCore.dashboard` (KPIs derivados, OKRs, pipeline)
+- Migración automática de localStorage v33 → v34
+
+## Arquitectura V34
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -31,14 +39,14 @@ Refactorización total con **arquitectura de datos centralizada**, **motor de c�
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## Archivos núcleo V33
+## Archivos núcleo V34
 
 | Archivo | Rol |
 |---------|-----|
 | `data-core.js` | Fuente única de verdad, persistencia, importación JSON |
 | `calc-engine.js` | Cálculo automático de KPIs, semáforos, riesgos, tendencias |
 | `ai-executive.js` | Comité Ejecutivo Virtual vía API Grok (Render) |
-| `erp-data.js` | Capa de compatibilidad con módulos V32 |
+| `erp-data.js` | Importación negocio, hidratación módulos, compatibilidad legacy |
 | `ia-asistente.js` | Chat IA existente — **no modificado** |
 
 ## Configuración
@@ -51,14 +59,38 @@ En **Configuración → Dashboard**:
 
 ## Cómo ejecutar
 
-```bash
-npm start
-# Abrir http://localhost:8080
+> **PowerShell:** `npm start` **falla** en muchos PCs (política de ejecución bloquea `npm.ps1`).
+> Usa **`npm.cmd start`**, **`start.bat`** o **`node server.js`**.
+
+**Windows (recomendado)** — doble clic:
+
+| Archivo | Qué hace |
+|---------|----------|
+| `start.bat` | `node server.js` |
+| `npm-start.bat` | `npm.cmd start` |
+
+**PowerShell:**
+
+```powershell
+Set-Location -LiteralPath '...\ERP-Eben-Ezer-Aviation V34'
+npm.cmd start          # equivalente a npm start
+# o
+node server.js
 ```
+
+**Puerto fijo** (si 8080 está ocupado por otra versión):
+
+```powershell
+$env:PORT = 8090
+node server.js
+```
+
+El servidor prueba 8080 y, si está ocupado, usa 8081, 8082… automáticamente.
+Abre la URL que imprima la consola (ej. `http://localhost:8081`).
 
 ## Cargar un negocio
 
-1. Generar `.erpdata.json` desde Excel maestro (script Python en Empresas Ejemplo)
+1. Generar `.erpdata.json` con `Empresas Ejemplo/Empresa de Escuela/xlsx_to_erpdata.py` (Maestro v10)
 2. Configuración → **Subir JSON Maestro**
 3. El CalcEngine recalcula automáticamente
 4. AIExecutive ejecuta análisis del comité

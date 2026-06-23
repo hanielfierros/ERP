@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════
- *  CALC ENGINE V33 — Motor de Cálculos Centralizado
+ *  CALC ENGINE V34 — Motor de Cálculos Centralizado
  *  KPIs · Semáforos · Riesgos · Tendencias · Alertas automáticas
  * ═══════════════════════════════════════════════════════════════════════════════
  */
@@ -227,7 +227,7 @@ const CalcEngine = (function () {
     if (!state) return state;
     const calculados = {
       timestamp: new Date().toISOString(),
-      version: '33.0.0',
+      version: '34.0.0',
       kpis: computeKPIs(state),
       okrs: computeOKRs(state),
       flightWatch: computeFlightWatch(state),
